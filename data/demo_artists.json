@@ -1,0 +1,232 @@
+[
+  {
+    "id": "artist_taylor_swift",
+    "name": "Taylor Swift",
+    "genre": "Pop",
+    "tier": "mega",
+    "baseline_mentions": 1200,
+    "baseline": {
+      "monthly_listeners": 98000000,
+      "monthly_streams": 720000000,
+      "youtube_subscribers": 62000000,
+      "instagram_followers": 280000000,
+      "tiktok_sounds": 950000
+    },
+    "current": {
+      "monthly_listeners": 104000000,
+      "monthly_streams": 790000000,
+      "youtube_subscribers": 65000000,
+      "instagram_followers": 286000000,
+      "tiktok_sounds": 1020000
+    },
+    "event_impact": 6,
+    "sentiment_polarity": 0.48
+  },
+  {
+    "id": "artist_drake",
+    "name": "Drake",
+    "genre": "Hip-Hop",
+    "tier": "mega",
+    "baseline_mentions": 950,
+    "baseline": {
+      "monthly_listeners": 78000000,
+      "monthly_streams": 620000000,
+      "youtube_subscribers": 31000000,
+      "instagram_followers": 145000000,
+      "tiktok_sounds": 720000
+    },
+    "current": {
+      "monthly_listeners": 80500000,
+      "monthly_streams": 640000000,
+      "youtube_subscribers": 31800000,
+      "instagram_followers": 147000000,
+      "tiktok_sounds": 760000
+    },
+    "event_impact": 4,
+    "sentiment_polarity": 0.16
+  },
+  {
+    "id": "artist_bad_bunny",
+    "name": "Bad Bunny",
+    "genre": "Latin",
+    "tier": "mega",
+    "baseline_mentions": 820,
+    "baseline": {
+      "monthly_listeners": 72000000,
+      "monthly_streams": 590000000,
+      "youtube_subscribers": 49000000,
+      "instagram_followers": 52000000,
+      "tiktok_sounds": 680000
+    },
+    "current": {
+      "monthly_listeners": 76000000,
+      "monthly_streams": 630000000,
+      "youtube_subscribers": 50500000,
+      "instagram_followers": 54000000,
+      "tiktok_sounds": 735000
+    },
+    "event_impact": 5,
+    "sentiment_polarity": 0.44
+  },
+  {
+    "id": "artist_the_weeknd",
+    "name": "The Weeknd",
+    "genre": "R&B Pop",
+    "tier": "mega",
+    "baseline_mentions": 760,
+    "baseline": {
+      "monthly_listeners": 110000000,
+      "monthly_streams": 760000000,
+      "youtube_subscribers": 37000000,
+      "instagram_followers": 78000000,
+      "tiktok_sounds": 610000
+    },
+    "current": {
+      "monthly_listeners": 114000000,
+      "monthly_streams": 795000000,
+      "youtube_subscribers": 38200000,
+      "instagram_followers": 80000000,
+      "tiktok_sounds": 655000
+    },
+    "event_impact": 5,
+    "sentiment_polarity": 0.39
+  },
+  {
+    "id": "artist_billie_eilish",
+    "name": "Billie Eilish",
+    "genre": "Alt Pop",
+    "tier": "mega",
+    "baseline_mentions": 700,
+    "baseline": {
+      "monthly_listeners": 69000000,
+      "monthly_streams": 430000000,
+      "youtube_subscribers": 53000000,
+      "instagram_followers": 122000000,
+      "tiktok_sounds": 480000
+    },
+    "current": {
+      "monthly_listeners": 73500000,
+      "monthly_streams": 465000000,
+      "youtube_subscribers": 54500000,
+      "instagram_followers": 124000000,
+      "tiktok_sounds": 525000
+    },
+    "event_impact": 7,
+    "sentiment_polarity": 0.57
+  },
+  {
+    "id": "artist_ariana_grande",
+    "name": "Ariana Grande",
+    "genre": "Pop",
+    "tier": "mega",
+    "baseline_mentions": 740,
+    "baseline": {
+      "monthly_listeners": 82000000,
+      "monthly_streams": 520000000,
+      "youtube_subscribers": 56000000,
+      "instagram_followers": 380000000,
+      "tiktok_sounds": 530000
+    },
+    "current": {
+      "monthly_listeners": 86000000,
+      "monthly_streams": 555000000,
+      "youtube_subscribers": 57200000,
+      "instagram_followers": 382000000,
+      "tiktok_sounds": 585000
+    },
+    "event_impact": 6,
+    "sentiment_polarity": 0.52
+  },
+  {
+    "id": "artist_kendrick_lamar",
+    "name": "Kendrick Lamar",
+    "genre": "Hip-Hop",
+    "tier": "mega",
+    "baseline_mentions": 680,
+    "baseline": {
+      "monthly_listeners": 65000000,
+      "monthly_streams": 470000000,
+      "youtube_subscribers": 17000000,
+      "instagram_followers": 17000000,
+      "tiktok_sounds": 390000
+    },
+    "current": {
+      "monthly_listeners": 71500000,
+      "monthly_streams": 540000000,
+      "youtube_subscribers": 18100000,
+      "instagram_followers": 17800000,
+      "tiktok_sounds": 455000
+    },
+    "event_impact": 8,
+    "sentiment_polarity": 0.64
+  },
+  {
+    "id": "artist_moliy",
+    "name": "Moliy",
+    "genre": "Afrobeats",
+    "tier": "volatile",
+    "baseline_mentions": 95,
+    "baseline": {
+      "monthly_listeners": 950000,
+      "monthly_streams": 7200000,
+      "youtube_subscribers": 110000,
+      "instagram_followers": 420000,
+      "tiktok_sounds": 28000
+    },
+    "current": {
+      "monthly_listeners": 1450000,
+      "monthly_streams": 13200000,
+      "youtube_subscribers": 146000,
+      "instagram_followers": 510000,
+      "tiktok_sounds": 53000
+    },
+    "event_impact": 8,
+    "sentiment_polarity": 0.71
+  },
+  {
+    "id": "artist_adela",
+    "name": "ADELA",
+    "genre": "Pop",
+    "tier": "volatile",
+    "baseline_mentions": 60,
+    "baseline": {
+      "monthly_listeners": 320000,
+      "monthly_streams": 2100000,
+      "youtube_subscribers": 42000,
+      "instagram_followers": 145000,
+      "tiktok_sounds": 11500
+    },
+    "current": {
+      "monthly_listeners": 620000,
+      "monthly_streams": 5200000,
+      "youtube_subscribers": 72000,
+      "instagram_followers": 225000,
+      "tiktok_sounds": 31000
+    },
+    "event_impact": 9,
+    "sentiment_polarity": 0.76
+  },
+  {
+    "id": "artist_the_paradox",
+    "name": "The Paradox",
+    "genre": "Pop Punk",
+    "tier": "volatile",
+    "baseline_mentions": 45,
+    "baseline": {
+      "monthly_listeners": 180000,
+      "monthly_streams": 980000,
+      "youtube_subscribers": 26000,
+      "instagram_followers": 79000,
+      "tiktok_sounds": 8400
+    },
+    "current": {
+      "monthly_listeners": 410000,
+      "monthly_streams": 3100000,
+      "youtube_subscribers": 48000,
+      "instagram_followers": 132000,
+      "tiktok_sounds": 25500
+    },
+    "event_impact": 8,
+    "sentiment_polarity": 0.69
+  }
+]

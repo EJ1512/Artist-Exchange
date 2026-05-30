@@ -1,0 +1,14 @@
+{
+  "name": "artist-stock-phase1-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Phase 1 virtual-credit artist stock trading MVP.",
+  "main": "api/server.js",
+  "scripts": {
+    "start": "node api/server.js",
+    "test": "node tests/run-tests.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

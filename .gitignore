@@ -1,0 +1,11 @@
+data/app_state.json
+data/test_state*.json
+data/migration_state*.json
+data/static_state*.json
+data/auto_timer_state*.json
+*.log
+node_modules/
+.tools/
+.venv/
+.env
+.env.*
