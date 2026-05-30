@@ -1,4 +1,4 @@
-# Artist Stock Trading Platform - Phase 1 MVP
+# Artist Exchange - Phase 1 MVP
 
 Phase 1 is a virtual-credit artist stock trading MVP. Users can create accounts, log back in, keep a persistent wallet and portfolio, and buy or sell virtual artist shares directly against the platform at the latest official platform price.
 
