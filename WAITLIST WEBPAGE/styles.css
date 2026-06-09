@@ -37,7 +37,7 @@ body {
     radial-gradient(circle at 0% 32%, rgba(141, 79, 34, 0.14), transparent 30rem),
     linear-gradient(180deg, var(--bg) 0%, #0d0c09 52%, #090806 100%);
   color: var(--text);
-  font-family: "Segoe UI", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   letter-spacing: 0;
 }
 
@@ -124,7 +124,7 @@ select {
 .market-column h3,
 .waitlist-copy h2,
 .site-footer span {
-  font-weight: 750;
+  font-weight: 700;
 }
 
 .wordmark {
@@ -249,13 +249,24 @@ dd {
   margin: 0;
 }
 
+h1,
+h2,
+h3,
+.wordmark,
+.graph-metric strong,
+.engine-core strong,
+.output-price-row strong,
+.market-output strong {
+  font-family: "Space Grotesk", "DM Sans", sans-serif;
+}
+
 h1 {
   max-width: 620px;
   margin-top: 16px;
   font-size: clamp(54px, 7.2vw, 96px);
   line-height: 0.92;
-  font-weight: 840;
-  letter-spacing: 0;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 h1 span {
@@ -529,7 +540,8 @@ h1 span {
 .waitlist-copy h2 {
   font-size: clamp(36px, 5.2vw, 70px);
   line-height: 0.98;
-  font-weight: 820;
+  font-weight: 700;
+  letter-spacing: -0.022em;
 }
 
 .section-heading p:not(.kicker),
@@ -905,9 +917,9 @@ h1 span {
 
 .waitlist-section {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(410px, 0.68fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(400px, 0.62fr);
   gap: 54px;
-  align-items: start;
+  align-items: center;
   padding-bottom: 56px;
 }
 
@@ -927,11 +939,16 @@ h1 span {
 
 .waitlist-form {
   display: grid;
-  gap: 18px;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  background: transparent;
+  gap: 16px;
+  border: 1px solid rgba(247, 240, 229, 0.12);
+  border-radius: 18px;
+  padding: 28px 26px 24px;
+  background:
+    linear-gradient(180deg, rgba(23, 20, 15, 0.78), rgba(12, 11, 8, 0.82));
+  box-shadow:
+    0 30px 70px -32px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
 }
 
 label {
@@ -1291,6 +1308,497 @@ select {
   }
 }
 
+/* ── Source stack metric labels ─────────────────────────── */
+.source-stack span em {
+  margin-left: auto;
+  padding-left: 10px;
+  font-style: normal;
+  color: var(--positive);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  opacity: 0.72;
+}
+
+/* ── Third engine ring + fourth spark ───────────────────── */
+.ring-three {
+  inset: -8%;
+  border: 1px solid rgba(215, 144, 61, 0.07);
+  border-right-color: rgba(215, 144, 61, 0.3);
+  animation: engineOrbit 22s linear infinite reverse;
+}
+
+.spark-four {
+  bottom: 30%;
+  left: 16%;
+  animation-delay: 3.3s;
+  background: var(--accent-soft);
+  box-shadow: 0 0 18px rgba(240, 193, 117, 0.65);
+}
+
+/* ── Output price card ──────────────────────────────────── */
+.market-output {
+  padding: 18px 20px 16px;
+  background: rgba(10, 10, 8, 0.72);
+  border: 1px solid rgba(145, 223, 170, 0.16);
+  border-radius: 14px;
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 0 48px rgba(145, 223, 170, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  animation: engineFloat 6.4s ease-in-out infinite 0.6s;
+}
+
+.market-output strong {
+  max-width: none;
+}
+
+.market-output small {
+  color: var(--faint);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.output-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--positive);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.output-live-badge span {
+  color: var(--positive) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+}
+
+.live-dot-badge {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--positive);
+  box-shadow: 0 0 10px rgba(145, 223, 170, 0.82);
+  animation: livePulse 2.1s ease-in-out infinite;
+}
+
+.output-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.output-price-row strong {
+  color: var(--positive);
+  font-size: clamp(32px, 2.8vw, 50px);
+  font-weight: 820;
+  line-height: 0.94;
+  text-shadow: 0 0 32px rgba(145, 223, 170, 0.22);
+  will-change: transform;
+}
+
+.output-price-row > span {
+  color: var(--muted) !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.output-change-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.output-change {
+  color: var(--positive);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.output-change-label {
+  color: var(--faint) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
+}
+
+.output-sparkline {
+  width: 100%;
+  height: 44px;
+  display: block;
+  overflow: visible;
+  margin: 6px 0 4px;
+}
+
+.spark-line-path {
+  fill: none;
+  stroke: var(--positive);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 6px rgba(145, 223, 170, 0.5));
+}
+
+.spark-fill-path {
+  fill: url(#outputSparkFill);
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(0.8);
+    box-shadow: 0 0 6px rgba(145, 223, 170, 0.4);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+    box-shadow: 0 0 14px rgba(145, 223, 170, 0.9);
+  }
+}
+
+/* ── Waitlist headline cycling ──────────────────────────── */
+.headline-cycle-wrap {
+  display: grid;
+  margin-top: 16px;
+}
+
+.headline-phrase {
+  margin: 0;
+  grid-area: 1 / 1;
+}
+
+.has-js .headline-phrase {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 660ms cubic-bezier(0.2, 0.86, 0.18, 1),
+    transform 660ms cubic-bezier(0.2, 0.86, 0.18, 1);
+  will-change: opacity, transform;
+}
+
+.has-js .headline-phrase.is-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.has-js .headline-phrase.is-exiting {
+  opacity: 0;
+  transform: translateY(-18px);
+  transition:
+    opacity 460ms ease,
+    transform 460ms ease;
+}
+
+.phrase-punch {
+  color: var(--accent-soft);
+}
+
+.waitlist-cta-row {
+  display: none;
+}
+
+.has-js .waitlist-cta-row {
+  display: block;
+  margin-top: 28px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.86, 0.18, 1),
+    transform 700ms cubic-bezier(0.2, 0.86, 0.18, 1);
+}
+
+.has-js .waitlist-cta-row.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.has-js .waitlist-form {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity 900ms cubic-bezier(0.2, 0.86, 0.18, 1),
+    transform 900ms cubic-bezier(0.2, 0.86, 0.18, 1);
+}
+
+.has-js .waitlist-form.is-revealed {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+.waitlist-form.is-dismissed {
+  display: none;
+}
+
+/* ── Waitlist lede + founding-trader perks ──────────────── */
+.waitlist-lede {
+  max-width: 540px;
+  margin-top: 22px;
+  color: #e6d7c2;
+  font-size: clamp(16px, 1.4vw, 18px);
+  line-height: 1.55;
+}
+
+.waitlist-perks {
+  display: grid;
+  gap: 13px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.waitlist-perks li {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.perk-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  color: var(--positive);
+  background: rgba(145, 223, 170, 0.1);
+  border: 1px solid rgba(145, 223, 170, 0.28);
+}
+
+.perk-text {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.perk-text strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ── CTA row + real social proof ────────────────────────── */
+.waitlist-proof {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.waitlist-proof strong {
+  color: var(--positive);
+  font-weight: 700;
+}
+
+.has-js .waitlist-cta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 20px;
+}
+
+/* ── Right column: form / success stack ─────────────────── */
+.waitlist-panel-right {
+  display: grid;
+  align-self: center;
+}
+
+.waitlist-panel-right > * {
+  grid-area: 1 / 1;
+}
+
+.form-eyebrow {
+  margin: 0 0 2px;
+  color: var(--accent-soft);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.label-optional {
+  color: var(--faint);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.form-fineprint {
+  margin: 2px 0 0;
+  color: var(--faint);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* ── Success "you're in" card ───────────────────────────── */
+.waitlist-success {
+  align-content: start;
+  gap: 14px;
+  padding: 34px 30px 30px;
+  border: 1px solid rgba(145, 223, 170, 0.26);
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 90% at 50% -10%, rgba(145, 223, 170, 0.12), transparent 60%),
+    linear-gradient(180deg, rgba(23, 20, 15, 0.82), rgba(12, 11, 8, 0.86));
+  box-shadow:
+    0 30px 70px -32px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+}
+
+.has-js .waitlist-success {
+  display: grid;
+}
+
+.has-js .waitlist-success[hidden] {
+  display: none;
+}
+
+.waitlist-success.is-shown {
+  animation: successIn 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.success-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: #0c1410;
+  background: linear-gradient(140deg, #b8f4cc, var(--positive));
+  box-shadow: 0 0 30px rgba(145, 223, 170, 0.4);
+  animation: successMarkPop 620ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+}
+
+.success-title {
+  font-size: clamp(28px, 3.4vw, 38px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.success-body {
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.success-body strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.success-position {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 4px;
+  padding: 16px 18px;
+  border: 1px solid rgba(247, 240, 229, 0.12);
+  border-radius: 12px;
+  background: rgba(8, 8, 6, 0.55);
+}
+
+.success-position-label {
+  color: var(--faint);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.success-position-value {
+  font-family: "Space Grotesk", "DM Sans", sans-serif;
+  color: var(--positive);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.success-share {
+  display: grid;
+  gap: 12px;
+  margin-top: 6px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(247, 240, 229, 0.1);
+}
+
+.success-share-copy {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.button.ghost {
+  min-height: 46px;
+  justify-self: start;
+  padding: 0 22px;
+  color: var(--accent-soft);
+  border-color: rgba(240, 193, 117, 0.45);
+  background: rgba(240, 193, 117, 0.06);
+}
+
+.button.ghost:hover {
+  border-color: rgba(240, 193, 117, 0.85);
+  background: rgba(240, 193, 117, 0.12);
+}
+
+.button.ghost.is-copied {
+  color: var(--positive);
+  border-color: rgba(145, 223, 170, 0.6);
+  background: rgba(145, 223, 170, 0.1);
+}
+
+@keyframes successIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.98);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes successMarkPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @media (max-width: 980px) {
   .site-header {
     width: min(calc(100% - 20px), var(--max));
@@ -1351,6 +1859,7 @@ select {
     grid-area: output;
     justify-self: end;
     max-width: 360px;
+    width: 100%;
   }
 
   .engine-core {
@@ -1507,7 +2016,7 @@ select {
     max-width: 100%;
   }
 
-  .market-output strong {
+  .output-price-row strong {
     font-size: 28px;
   }
 
@@ -1551,13 +2060,37 @@ select {
 
   .waitlist-form {
     gap: 12px;
-    padding: 15px;
+    padding: 20px 18px 18px;
   }
 
   .waitlist-section {
-    gap: 22px;
+    gap: 20px;
     align-content: center;
     padding-bottom: 18px;
+  }
+
+  .waitlist-lede {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .waitlist-perks {
+    gap: 9px;
+    margin-top: 16px;
+  }
+
+  .perk-text {
+    font-size: 13px;
+  }
+
+  .waitlist-success {
+    padding: 24px 20px 22px;
+  }
+
+  .success-mark {
+    width: 44px;
+    height: 44px;
   }
 
   input,

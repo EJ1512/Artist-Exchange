@@ -428,7 +428,11 @@ if (previewPanel && ARTIST_SIGNALS.length > 1) {
 
 async function joinWaitlist(payload) {
   if (!configured) {
-    throw new Error("Supabase is not configured.");
+    // Local preview: Supabase keys not set yet. Show the confirmation UI so the
+    // page can be reviewed, but nothing is stored. Real inserts happen once
+    // SUPABASE_URL / SUPABASE_ANON_KEY are filled in.
+    console.warn("Supabase not configured - running waitlist in preview mode (no data saved).");
+    return { preview: true };
   }
 
   const response = await fetch(`${SUPABASE_URL}/rest/v1/waitlist`, {
@@ -445,19 +449,82 @@ async function joinWaitlist(payload) {
   if (!response.ok && response.status !== 409) {
     throw new Error("Waitlist insert failed.");
   }
+
+  return { preview: false };
 }
+
+// Real, privacy-safe signup count via the waitlist_count() RPC (see
+// supabase-schema.sql). Returns null when unconfigured or unavailable, so the
+// UI never shows a fabricated number.
+async function fetchWaitlistCount() {
+  if (!configured) return null;
+  try {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/waitlist_count`, {
+      method: "POST",
+      headers: {
+        apikey: SUPABASE_ANON_KEY,
+        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: "{}",
+    });
+    if (!response.ok) return null;
+    const value = await response.json();
+    const count = Number(value);
+    return Number.isFinite(count) ? count : null;
+  } catch (error) {
+    console.warn("Waitlist count unavailable:", error.message);
+    return null;
+  }
+}
+
+async function loadWaitlistProof() {
+  const proofEl = document.querySelector("[data-waitlist-proof]");
+  if (!proofEl) return;
+  const count = await fetchWaitlistCount();
+  // Only surface social proof once it is genuinely meaningful.
+  if (count !== null && count >= 50) {
+    proofEl.innerHTML = `<strong>${count.toLocaleString()}</strong> already in line`;
+    proofEl.hidden = false;
+  }
+}
+
+loadWaitlistProof();
 
 const form = document.querySelector("[data-waitlist-form]");
 const status = document.querySelector("[data-form-status]");
+const successCard = document.querySelector("[data-waitlist-success]");
+const successEmail = document.querySelector("[data-success-email]");
+const successPosition = document.querySelector("[data-success-position]");
+const successPositionValue = document.querySelector("[data-success-position-value]");
+
+function revealSuccess(email) {
+  if (!successCard) return;
+  if (successEmail) successEmail.textContent = email;
+  if (form) form.classList.add("is-dismissed");
+  successCard.hidden = false;
+  // Force reflow so the entry animation always plays.
+  void successCard.offsetWidth;
+  successCard.classList.add("is-shown");
+
+  // Show a real queue position only when we can read a real count.
+  fetchWaitlistCount().then((count) => {
+    if (count !== null && successPosition && successPositionValue) {
+      successPositionValue.textContent = `#${count.toLocaleString()}`;
+      successPosition.hidden = false;
+    }
+  });
+}
 
 if (form) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const formData = new FormData(form);
-    const button = form.querySelector("button");
+    const button = form.querySelector('button[type="submit"]');
+    const email = String(formData.get("email") || "").trim().toLowerCase();
     const payload = {
-      email: String(formData.get("email") || "").trim().toLowerCase(),
+      email,
       name: String(formData.get("name") || "").trim() || null,
       interest: WAITLIST_INTEREST,
       source: WAITLIST_SOURCE,
@@ -465,21 +532,136 @@ if (form) {
 
     status.className = "form-status";
     status.textContent = "";
+
+    if (!email || !email.includes("@") || !email.includes(".")) {
+      status.classList.add("error");
+      status.textContent = "Enter a valid email address.";
+      return;
+    }
+
     button.disabled = true;
     button.querySelector("span").textContent = "Joining...";
 
     try {
       await joinWaitlist(payload);
-      status.classList.add("success");
-      status.textContent = "You're on the waitlist. We'll keep you updated.";
-      form.reset();
+      revealSuccess(email);
     } catch (error) {
       console.warn(error.message);
       status.classList.add("error");
       status.textContent = "Something went wrong. Please try again.";
-    } finally {
       button.disabled = false;
       button.querySelector("span").textContent = "Join the waitlist";
     }
   });
+}
+
+// Share / referral action on the success card.
+const shareButton = document.querySelector("[data-share-button]");
+const shareLabel = document.querySelector("[data-share-label]");
+if (shareButton && shareLabel) {
+  shareButton.addEventListener("click", async () => {
+    const link = window.location.origin + window.location.pathname;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "ArtEx", text: "Trade artists before they blow up.", url: link });
+        return;
+      }
+      await navigator.clipboard.writeText(link);
+    } catch (error) {
+      const temp = document.createElement("input");
+      temp.value = link;
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand("copy"); } catch (copyError) { /* no-op */ }
+      document.body.removeChild(temp);
+    }
+    shareButton.classList.add("is-copied");
+    shareLabel.textContent = "Link copied";
+    window.setTimeout(() => {
+      shareButton.classList.remove("is-copied");
+      shareLabel.textContent = "Copy invite link";
+    }, 2400);
+  });
+}
+
+// ── Waitlist headline cycling ─────────────────────────────
+const waitlistPanel = document.querySelector('[data-panel="waitlist"]');
+const headlinePhrases = document.querySelectorAll("[data-phrase]");
+const waitlistCtaRow = document.querySelector("[data-waitlist-cta]");
+const showFormBtn = document.querySelector("[data-show-form]");
+const waitlistFormEl = document.querySelector("[data-waitlist-form]");
+let headlineCycleStarted = false;
+
+function startHeadlineCycle() {
+  if (headlineCycleStarted || !headlinePhrases.length) return;
+  headlineCycleStarted = true;
+
+  let current = 0;
+  let ctaShown = false;
+  headlinePhrases[current].classList.add("is-active");
+
+  function advance() {
+    const leaving = current;
+    current = (current + 1) % headlinePhrases.length;
+
+    headlinePhrases[leaving].classList.add("is-exiting");
+    headlinePhrases[leaving].classList.remove("is-active");
+
+    window.setTimeout(() => {
+      headlinePhrases[leaving].classList.remove("is-exiting");
+      headlinePhrases[current].classList.add("is-active");
+
+      if (!ctaShown && current === headlinePhrases.length - 1) {
+        ctaShown = true;
+        window.setTimeout(() => {
+          if (waitlistCtaRow) waitlistCtaRow.classList.add("is-visible");
+        }, 2000);
+      }
+
+      window.setTimeout(advance, 2800);
+    }, 480);
+  }
+
+  window.setTimeout(advance, 2800);
+}
+
+if (waitlistPanel) {
+  new MutationObserver(() => {
+    if (waitlistPanel.classList.contains("is-active")) {
+      window.setTimeout(startHeadlineCycle, 1100);
+    }
+  }).observe(waitlistPanel, { attributes: true, attributeFilter: ["class"] });
+
+  if (waitlistPanel.classList.contains("is-active")) {
+    window.setTimeout(startHeadlineCycle, 1100);
+  }
+}
+
+if (showFormBtn && waitlistFormEl) {
+  showFormBtn.addEventListener("click", () => {
+    waitlistFormEl.classList.add("is-revealed");
+    window.setTimeout(() => {
+      waitlistFormEl.querySelector('input[name="email"]')?.focus({ preventScroll: true });
+    }, 700);
+  });
+}
+
+const formingPriceEl = document.querySelector("[data-forming-price]");
+if (formingPriceEl) {
+  const priceBase = 42.18;
+  let formingTarget = priceBase;
+  let formingCurrent = priceBase;
+
+  window.setInterval(() => {
+    formingTarget = priceBase + (Math.random() * 4.2 - 0.8);
+  }, 3000);
+
+  (function tickForming() {
+    const diff = formingTarget - formingCurrent;
+    if (Math.abs(diff) > 0.005) {
+      formingCurrent += diff * 0.055;
+      formingPriceEl.textContent = formingCurrent.toFixed(2);
+    }
+    window.requestAnimationFrame(tickForming);
+  }());
 }

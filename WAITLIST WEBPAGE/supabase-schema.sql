@@ -18,3 +18,17 @@ on public.waitlist
 for insert
 to anon
 with check (true);
+
+-- Public, privacy-safe signup count. Returns only the total row count, never
+-- any email or row data, so the landing page can show real social proof and a
+-- real queue position without a SELECT policy that would expose addresses.
+create or replace function public.waitlist_count()
+returns bigint
+language sql
+security definer
+set search_path = public
+as $$
+  select count(*) from public.waitlist;
+$$;
+
+grant execute on function public.waitlist_count() to anon;

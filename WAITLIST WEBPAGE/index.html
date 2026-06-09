@@ -8,6 +8,9 @@
       name="description"
       content="ArtEx lets retail investors and music fans trade artist contracts that grow with an artist's rise before the world catches on."
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -32,7 +35,7 @@
       <section class="hero section-shell" data-panel="home">
         <div class="hero-copy reveal">
           <p class="kicker">Artist contract market</p>
-          <h1><span>Invest in</span><span>your</span><span>taste.</span></h1>
+          <h1><span>Your taste</span><span>has value</span><span>Finally.</span></h1>
           <p class="hero-lede">
             ArtEx lets retail investors and music fans trade artist contracts that grow with an artist's rise. Invest in your artist before they blow up.
           </p>
@@ -133,12 +136,12 @@
         </div>
         <div class="engine-flow reveal" aria-label="Animated ArtEx pricing engine diagram">
           <div class="source-stack" aria-label="Pricing engine inputs">
-            <span>Audience growth</span>
-            <span>Streaming velocity</span>
-            <span>Fan conviction</span>
-            <span>Release activity</span>
-            <span>Public sentiment</span>
-            <span>Much more</span>
+            <span>Audience growth<em>+2.1M</em></span>
+            <span>Streaming velocity<em>↑14%</em></span>
+            <span>Fan conviction<em>↑High</em></span>
+            <span>Release activity<em>3 drops</em></span>
+            <span>Public sentiment<em>+0.82</em></span>
+            <span>Much more<em>···</em></span>
           </div>
 
           <div class="flow-field" aria-hidden="true">
@@ -187,9 +190,11 @@
           <div class="engine-core">
             <span class="engine-ring ring-one"></span>
             <span class="engine-ring ring-two"></span>
+            <span class="engine-ring ring-three"></span>
             <span class="engine-spark spark-one"></span>
             <span class="engine-spark spark-two"></span>
             <span class="engine-spark spark-three"></span>
+            <span class="engine-spark spark-four"></span>
             <span class="engine-label">ArtEx engine</span>
             <strong>Price engine</strong>
             <div class="engine-meter" aria-hidden="true">
@@ -214,8 +219,28 @@
           </div>
 
           <div class="market-output">
-            <span>Contract price</span>
-            <strong>Price forming</strong>
+            <div class="output-live-badge">
+              <span class="live-dot-badge"></span>
+              <span>Live pricing</span>
+            </div>
+            <div class="output-price-row">
+              <strong data-forming-price>42.18</strong>
+              <span>pts</span>
+            </div>
+            <div class="output-change-row">
+              <span class="output-change">+1.34</span>
+              <span class="output-change-label">today</span>
+            </div>
+            <svg class="output-sparkline" viewBox="0 0 160 44" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="outputSparkFill" x1="0%" x2="0%" y1="0%" y2="100%">
+                  <stop offset="0%" stop-color="#91dfaa" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#91dfaa" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path class="spark-fill-path" d="M0,36 C20,34 35,30 55,24 C75,18 90,22 110,14 C125,8 140,10 160,4 L160,44 L0,44 Z"/>
+              <path class="spark-line-path" d="M0,36 C20,34 35,30 55,24 C75,18 90,22 110,14 C125,8 140,10 160,4"/>
+            </svg>
             <small>Artist momentum becomes a tradable price</small>
           </div>
         </div>
@@ -223,27 +248,79 @@
 
       <section id="waitlist" class="section-shell waitlist-section" data-panel="waitlist">
         <div class="waitlist-copy reveal">
-          <p class="kicker">Join waitlist</p>
-          <h2>Get ArtEx market updates.</h2>
-          <p>
-            Join the waitlist for updates on artist contracts, retail access, signal models, and the music market built for people who find momentum early.
-          </p>
+          <div class="headline-cycle-wrap" aria-live="polite" aria-atomic="true">
+            <h2 class="headline-phrase" data-phrase="0">Anyone can make a Spotify playlist. <span class="phrase-punch">Not everyone can profit from one.</span></h2>
+            <h2 class="headline-phrase" data-phrase="1">Your gut has been right for years. <span class="phrase-punch">Start charging for it.</span></h2>
+          </div>
+          <p class="waitlist-lede">ArtEx turns your ear for rising artists into a real position. Get founding access before the market opens to everyone.</p>
+
+          <ul class="waitlist-perks" aria-label="What founding traders get">
+            <li>
+              <span class="perk-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <span class="perk-text"><strong>Founding access</strong>First in when trading opens.</span>
+            </li>
+            <li>
+              <span class="perk-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <span class="perk-text"><strong>Early artist drops</strong>See new listings before the crowd.</span>
+            </li>
+            <li>
+              <span class="perk-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <span class="perk-text"><strong>Risk-free to learn</strong>Practice with virtual credits, no money in.</span>
+            </li>
+          </ul>
+
+          <div class="waitlist-cta-row" data-waitlist-cta>
+            <button class="button primary" type="button" data-show-form>
+              <span>Join the waitlist</span>
+            </button>
+            <p class="waitlist-proof" data-waitlist-proof hidden></p>
+          </div>
         </div>
 
-        <form class="waitlist-form reveal" data-waitlist-form>
-          <label>
-            Email address
-            <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
-          </label>
-          <label>
-            Name
-            <input name="name" type="text" autocomplete="name" placeholder="Optional" />
-          </label>
-          <button class="button primary form-button" type="submit">
-            <span>Join the waitlist</span>
-          </button>
-          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
-        </form>
+        <div class="waitlist-panel-right">
+          <form class="waitlist-form" data-waitlist-form novalidate>
+            <p class="form-eyebrow">Founding trader signup</p>
+            <label>
+              Email address
+              <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            </label>
+            <label>
+              Name <span class="label-optional">optional</span>
+              <input name="name" type="text" autocomplete="name" placeholder="What should we call you?" />
+            </label>
+            <button class="button primary form-button" type="submit">
+              <span>Join the waitlist</span>
+            </button>
+            <p class="form-fineprint">We only email you about founding access. No spam, leave anytime.</p>
+            <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="waitlist-success" data-waitlist-success hidden>
+            <span class="success-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <h3 class="success-title">You're on the list.</h3>
+            <p class="success-body">We'll email <strong data-success-email>you</strong> the moment founding access opens. Keep an eye out for a note from the ArtEx desk.</p>
+
+            <div class="success-position" data-success-position hidden>
+              <span class="success-position-label">Your place in line</span>
+              <span class="success-position-value" data-success-position-value>#0</span>
+            </div>
+
+            <div class="success-share">
+              <p class="success-share-copy">Want in sooner? Send ArtEx to a friend who knows music.</p>
+              <button class="button ghost share-button" type="button" data-share-button>
+                <span data-share-label>Copy invite link</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 
