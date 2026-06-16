@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="ArtEx mark">
+  <defs>
+    <linearGradient id="ax-key" x1="0" y1="26" x2="0" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffdf6"/>
+      <stop offset="1" stop-color="#e6dec9"/>
+    </linearGradient>
+    <linearGradient id="ax-black" x1="0" y1="26" x2="0" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#241a0c"/>
+      <stop offset="1" stop-color="#0b0805"/>
+    </linearGradient>
+    <linearGradient id="ax-arrow" x1="28" y1="74" x2="112" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d9a441"/>
+      <stop offset="0.55" stop-color="#f0cf8b"/>
+      <stop offset="1" stop-color="#fdf2d2"/>
+    </linearGradient>
+    <filter id="ax-soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+  </defs>
+
+  <!-- baseline -->
+  <line x1="22" y1="96" x2="104" y2="96" stroke="#f4efe4" stroke-opacity="0.12" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- ascending bars styled as piano keys (white key body + black key at top) -->
+  <g>
+    <!-- white keys -->
+    <g fill="url(#ax-key)">
+      <rect x="24" y="74" width="11" height="18" rx="2.6"/>
+      <rect x="41" y="62" width="11" height="30" rx="2.6"/>
+      <rect x="58" y="68" width="11" height="24" rx="2.6"/>
+      <rect x="75" y="48" width="11" height="44" rx="2.6"/>
+      <rect x="92" y="28" width="11" height="64" rx="2.6"/>
+    </g>
+    <!-- black keys -->
+    <g fill="url(#ax-black)">
+      <rect x="25.4" y="75.4" width="8.2" height="9"  rx="2"/>
+      <rect x="42.4" y="63.4" width="8.2" height="15" rx="2"/>
+      <rect x="59.4" y="69.4" width="8.2" height="12" rx="2"/>
+      <rect x="76.4" y="49.4" width="8.2" height="22" rx="2"/>
+      <rect x="93.4" y="29.4" width="8.2" height="30" rx="2"/>
+    </g>
+    <!-- key sheen -->
+    <g fill="#fffdf6" fill-opacity="0.5">
+      <rect x="24" y="74" width="11" height="1.4" rx="0.7"/>
+      <rect x="41" y="62" width="11" height="1.4" rx="0.7"/>
+      <rect x="58" y="68" width="11" height="1.4" rx="0.7"/>
+      <rect x="75" y="48" width="11" height="1.4" rx="0.7"/>
+      <rect x="92" y="28" width="11" height="1.4" rx="0.7"/>
+    </g>
+  </g>
+
+  <!-- rising breakout = market value -->
+  <g fill="none" stroke="url(#ax-arrow)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="29.5,74 46.5,62 63.5,68 80.5,48 97.5,28 108,17" opacity="0.4" filter="url(#ax-soft)"/>
+    <polyline points="29.5,74 46.5,62 63.5,68 80.5,48 97.5,28 108,17"/>
+    <path d="M108 17 L98.5 17 M108 17 L108 26.5"/>
+  </g>
+  <circle cx="108" cy="17" r="3.6" fill="#fdf2d2"/>
+</svg>

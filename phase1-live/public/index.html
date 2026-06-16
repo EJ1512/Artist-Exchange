@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArtEx · Live pricing — Drake & Travis Scott</title>
+    <meta name="theme-color" content="#000000" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="site-header">
+      <a class="wordmark" href="#top">
+        <span class="wordmark-art">Art</span><span class="wordmark-ex">Ex</span>
+      </a>
+      <div class="header-right">
+        <span class="live-pill"><i></i>Live</span>
+        <span class="phase-tag">Phase 1 · pricing engine</span>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="lead">
+        <p class="kicker">Real-time artist pricing — illustrative demo</p>
+        <h1>Prices move on real signals.</h1>
+        <p class="lead-sub">
+          Live news momentum &amp; sentiment (GDELT), plus Spotify popularity and Last.fm
+          listeners, drive a data-anchored price for each artist. Watch it move.
+        </p>
+      </section>
+
+      <div class="grid">
+        <!-- main chart -->
+        <section class="chart-card" aria-label="Live price chart">
+          <div class="graph-head">
+            <div class="graph-artist">
+              <span class="graph-avatar" data-avatar></span>
+              <div class="graph-id">
+                <strong data-name>—</strong>
+                <span data-ticker>—</span>
+              </div>
+            </div>
+            <div class="graph-metric">
+              <strong data-price>0.00</strong><span class="unit">pts</span>
+              <span class="graph-change up" data-change><i>▲</i><b>0.00%</b></span>
+            </div>
+          </div>
+
+          <svg class="trend-chart" viewBox="0 0 760 320" preserveAspectRatio="none" data-chart>
+            <defs>
+              <linearGradient id="stroke-up" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0%" stop-color="#3f9d6b" />
+                <stop offset="55%" stop-color="#62d98f" />
+                <stop offset="100%" stop-color="#ddffe8" />
+              </linearGradient>
+              <linearGradient id="stroke-down" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0%" stop-color="#b5563f" />
+                <stop offset="55%" stop-color="#ff8b77" />
+                <stop offset="100%" stop-color="#ffd9cf" />
+              </linearGradient>
+              <linearGradient id="fill-up" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#62d98f" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#62d98f" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="fill-down" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#ff8b77" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#ff8b77" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path class="trend-area" data-area d="" />
+            <path class="trend-line" data-line d="" />
+            <circle class="trend-dot" data-dot r="5" cx="0" cy="0" />
+          </svg>
+
+          <div class="chart-foot">
+            <div class="foot-block">
+              <span class="foot-label">Listing level</span>
+              <span class="foot-value" data-base>—</span>
+            </div>
+            <div class="foot-block">
+              <span class="foot-label">Data target</span>
+              <span class="foot-value" data-target>—</span>
+            </div>
+            <div class="foot-block">
+              <span class="foot-label">Momentum</span>
+              <span class="foot-value" data-fairreturn>—</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- side column -->
+        <aside class="side">
+          <div class="artist-switch" data-switch role="tablist"></div>
+
+          <div class="why-card" data-why>
+            <span class="why-dir" data-why-dir>—</span>
+            <p class="why-text" data-why-text>Reading live signals…</p>
+            <ul class="why-factors" data-why-factors></ul>
+          </div>
+
+          <div class="signal-card">
+            <p class="card-eyebrow">Live signals feeding the price</p>
+            <ul class="signal-list" data-signals></ul>
+          </div>
+
+          <div class="signal-card news-card">
+            <p class="card-eyebrow">Why it's moving — latest coverage</p>
+            <ul class="news-list" data-news>
+              <li class="news-empty">Loading headlines…</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <section class="data-feed">
+        <div class="feed-header">
+          <p class="card-eyebrow">Live data feed — raw values from each source</p>
+          <span class="feed-status" data-feed-status>connecting…</span>
+        </div>
+        <div class="feed-rows" data-feed></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span class="foot-sources" data-sources>Sources: GDELT</span>
+      <span class="foot-note">
+        Price targets are computed from real data. Second-by-second motion is illustrative,
+        not a live market quote. Demo only — not investment advice.
+      </span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

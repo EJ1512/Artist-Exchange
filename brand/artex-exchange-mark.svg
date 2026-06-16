@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="ArtEx exchange mark">
+  <defs>
+    <linearGradient id="ex-gold" x1="26" y1="96" x2="96" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c8922f"/>
+      <stop offset="0.5" stop-color="#f0cf8b"/>
+      <stop offset="1" stop-color="#fffdf6"/>
+    </linearGradient>
+    <linearGradient id="ex-bronze" x1="26" y1="24" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7a6a4c"/>
+      <stop offset="1" stop-color="#b9ae95"/>
+    </linearGradient>
+    <filter id="ex-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <!-- falling side (the trade / the other half of the exchange) -->
+  <g fill="none" stroke="url(#ex-bronze)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 24 L96 96"/>
+    <path d="M96 96 L83 96 M96 96 L96 83"/>
+  </g>
+
+  <!-- rising side (the artist breaking out) -->
+  <g fill="none" stroke="url(#ex-gold)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.35" filter="url(#ex-glow)">
+    <path d="M26 96 L96 24"/>
+  </g>
+  <g fill="none" stroke="url(#ex-gold)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 96 L96 24"/>
+    <path d="M96 24 L83 24 M96 24 L96 37"/>
+  </g>
+</svg>

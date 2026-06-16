@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 120" width="380" height="120" role="img" aria-label="ArtEx">
+  <defs>
+    <linearGradient id="axl-gold" x1="0" y1="94" x2="0" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a6420"/>
+      <stop offset="0.55" stop-color="#d9a441"/>
+      <stop offset="1" stop-color="#f0cf8b"/>
+    </linearGradient>
+    <linearGradient id="axl-line" x1="28" y1="74" x2="110" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f4efe4"/>
+      <stop offset="1" stop-color="#fffdf6"/>
+    </linearGradient>
+    <filter id="axl-soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&amp;display=swap');
+      .ax-word { font-family: 'Space Grotesk','DM Sans',sans-serif; font-weight: 600; font-size: 58px; letter-spacing: -2px; }
+    </style>
+  </defs>
+
+  <!-- mark -->
+  <g>
+    <line x1="22" y1="96" x2="104" y2="96" stroke="#f4efe4" stroke-opacity="0.12" stroke-width="2" stroke-linecap="round"/>
+    <g fill="url(#axl-gold)">
+      <rect x="24" y="74" width="11" height="18" rx="3"/>
+      <rect x="41" y="62" width="11" height="30" rx="3"/>
+      <rect x="58" y="68" width="11" height="24" rx="3"/>
+      <rect x="75" y="48" width="11" height="44" rx="3"/>
+      <rect x="92" y="28" width="11" height="64" rx="3"/>
+    </g>
+    <g fill="none" stroke="url(#axl-line)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="29.5,74 46.5,62 63.5,68 80.5,48 97.5,28 108,17" opacity="0.45" filter="url(#axl-soft)"/>
+      <polyline points="29.5,74 46.5,62 63.5,68 80.5,48 97.5,28 108,17"/>
+      <path d="M108 17 L99 17 M108 17 L108 26"/>
+    </g>
+    <circle cx="108" cy="17" r="3.4" fill="#fffdf6"/>
+  </g>
+
+  <!-- wordmark -->
+  <text class="ax-word" x="140" y="78">
+    <tspan fill="#f4efe4">Art</tspan><tspan fill="#f0cf8b">Ex</tspan>
+  </text>
+</svg>

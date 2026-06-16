@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="ArtEx app icon">
+  <defs>
+    <linearGradient id="axt-bg" x1="0" y1="0" x2="0" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#12100a"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="axt-gold" x1="0" y1="90" x2="0" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a6420"/>
+      <stop offset="0.55" stop-color="#d9a441"/>
+      <stop offset="1" stop-color="#f0cf8b"/>
+    </linearGradient>
+    <linearGradient id="axt-line" x1="26" y1="70" x2="104" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f4efe4"/>
+      <stop offset="1" stop-color="#fffdf6"/>
+    </linearGradient>
+    <filter id="axt-soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="119" height="119" rx="27" fill="url(#axt-bg)"/>
+  <rect x="0.75" y="0.75" width="118.5" height="118.5" rx="26.5" fill="none" stroke="#d9a441" stroke-opacity="0.28" stroke-width="1.5"/>
+
+  <line x1="26" y1="92" x2="100" y2="92" stroke="#f4efe4" stroke-opacity="0.12" stroke-width="2" stroke-linecap="round"/>
+
+  <g fill="url(#axt-gold)">
+    <rect x="27" y="72" width="10" height="18" rx="3"/>
+    <rect x="42.5" y="61" width="10" height="29" rx="3"/>
+    <rect x="58" y="66" width="10" height="24" rx="3"/>
+    <rect x="73.5" y="48" width="10" height="42" rx="3"/>
+    <rect x="89" y="30" width="10" height="60" rx="3"/>
+  </g>
+
+  <g fill="none" stroke="url(#axt-line)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="32,72 47.5,61 63,66 78.5,48 94,30 103,20" opacity="0.45" filter="url(#axt-soft)"/>
+    <polyline points="32,72 47.5,61 63,66 78.5,48 94,30 103,20"/>
+    <path d="M103 20 L94.5 20 M103 20 L103 28.5"/>
+  </g>
+  <circle cx="103" cy="20" r="3.2" fill="#fffdf6"/>
+</svg>

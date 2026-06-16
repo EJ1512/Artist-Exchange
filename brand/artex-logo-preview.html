@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ArtEx — Original marks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#000; --panel:#0a0905; --text:#f4efe4; --muted:#a59c89; --faint:#6a6253;
+    --gold:#d9a441; --gold-soft:#f0cf8b; --line:rgba(244,239,228,.08); --line-gold:rgba(217,164,65,.30);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;
+    background-image:radial-gradient(60% 50% at 80% 0%,rgba(217,164,65,.07),transparent 70%);}
+  .wrap{max-width:1000px;margin:0 auto;padding:60px 28px 100px}
+  .eyebrow{font-family:"Space Grotesk";letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--gold-soft);margin:0 0 14px}
+  h1{font-family:"Space Grotesk";font-weight:600;font-size:clamp(26px,5vw,38px);margin:0 0 8px;letter-spacing:-1px}
+  .sub{color:var(--muted);max-width:64ch;line-height:1.55;margin:0 0 44px}
+
+  .gold{background:linear-gradient(160deg,#fffdf6,#f0cf8b 42%,#d9a441 78%,#a9781f);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sg{font-family:"Space Grotesk"} .c{color:var(--text)}
+
+  .hero{border:1px solid var(--line-gold);border-radius:24px;padding:52px;margin-bottom:18px;
+    background:linear-gradient(180deg,rgba(20,16,9,.7),rgba(2,2,1,.85));
+    display:flex;align-items:center;gap:40px;flex-wrap:wrap;justify-content:center}
+  .hero svg{width:140px;height:140px;flex:none}
+  .word{font-family:"Space Grotesk";font-weight:600;font-size:clamp(46px,9vw,78px);letter-spacing:-3px;line-height:.9;display:flex;align-items:center}
+  .word .xmark{display:inline-block;width:.74em;height:.74em;margin-left:.02em;transform:translateY(.04em)}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .opt{border:1px solid var(--line);border-radius:20px;padding:42px 28px 24px;background:var(--panel);
+    display:flex;flex-direction:column;align-items:center;gap:22px;min-height:260px;justify-content:center}
+  .tag{font-family:"Space Grotesk";font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);text-align:center}
+  .num{color:var(--gold-soft);font-weight:600}
+
+  .emblem{width:148px;height:148px;border-radius:32px;display:flex;align-items:center;justify-content:center;position:relative;
+    background:radial-gradient(120% 120% at 50% 0%,#1c160d 0%,#0a0805 55%,#000 100%);
+    border:1.5px solid var(--line-gold);
+    box-shadow:0 0 0 1px rgba(0,0,0,.6) inset,0 18px 40px rgba(0,0,0,.55),0 0 34px rgba(217,164,65,.10)}
+  .emblem::before{content:"";position:absolute;inset:0;border-radius:32px;background:linear-gradient(180deg,rgba(255,253,246,.10),transparent 42%);pointer-events:none}
+  .emblem svg{width:96px;height:96px}
+  .ae{font-family:"Space Grotesk";font-weight:600;font-size:76px;letter-spacing:-2px}
+  .drop{filter:drop-shadow(0 6px 16px rgba(217,164,65,.22))}
+
+  .note{color:var(--faint);font-size:13px;line-height:1.6;margin-top:42px;border-top:1px solid var(--line);padding-top:22px}
+  code{font-family:"Space Grotesk";color:var(--gold-soft);background:rgba(217,164,65,.08);padding:2px 7px;border-radius:6px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">ArtEx · Original marks</p>
+  <h1>Ownable, bold, premium — pick one</h1>
+  <p class="sub">Lead pick <span class="num">①</span>: the <b>"X" is two crossing arrows</b> — one breaking <b>up</b> in gold (the artist rising), one settling in bronze. Up + down crossing = a live market / an exchange. It <i>is</i> the "Ex" in ArtEx, and it looks nothing like a fashion monogram. Tell me a number and I'll finalize it.</p>
+
+  <!-- HERO -->
+  <div class="hero">
+    <svg viewBox="0 0 120 120" role="img" aria-label="ArtEx exchange mark">
+      <defs>
+        <linearGradient id="h-gold" x1="26" y1="96" x2="96" y2="24" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#c8922f"/><stop offset=".5" stop-color="#f0cf8b"/><stop offset="1" stop-color="#fffdf6"/>
+        </linearGradient>
+        <linearGradient id="h-bronze" x1="26" y1="24" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#7a6a4c"/><stop offset="1" stop-color="#b9ae95"/>
+        </linearGradient>
+        <filter id="h-glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+      <g fill="none" stroke="url(#h-bronze)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M26 24 L96 96"/><path d="M96 96 L83 96 M96 96 L96 83"/>
+      </g>
+      <g fill="none" stroke="url(#h-gold)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity=".35" filter="url(#h-glow)">
+        <path d="M26 96 L96 24"/>
+      </g>
+      <g fill="none" stroke="url(#h-gold)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M26 96 L96 24"/><path d="M96 24 L83 24 M96 24 L96 37"/>
+      </g>
+    </svg>
+    <div class="word"><span class="c">ArtE</span><span class="gold">x</span></div>
+  </div>
+
+  <div class="grid">
+    <!-- 1 -->
+    <div class="opt">
+      <svg class="drop" width="132" height="132" viewBox="0 0 120 120" aria-label="exchange mark">
+        <defs>
+          <linearGradient id="o1g" x1="26" y1="96" x2="96" y2="24" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#c8922f"/><stop offset=".5" stop-color="#f0cf8b"/><stop offset="1" stop-color="#fffdf6"/>
+          </linearGradient>
+          <linearGradient id="o1b" x1="26" y1="24" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#7a6a4c"/><stop offset="1" stop-color="#b9ae95"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#o1b)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M26 24 L96 96"/><path d="M96 96 L83 96 M96 96 L96 83"/>
+        </g>
+        <g fill="none" stroke="url(#o1g)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M26 96 L96 24"/><path d="M96 24 L83 24 M96 24 L96 37"/>
+        </g>
+      </svg>
+      <div class="tag"><span class="num">1</span> · Crossing-arrows X — lead pick</div>
+    </div>
+
+    <!-- 2 -->
+    <div class="opt">
+      <div class="emblem">
+        <svg viewBox="0 0 120 120" aria-label="exchange mark framed">
+          <defs>
+            <linearGradient id="o2g" x1="26" y1="96" x2="96" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#c8922f"/><stop offset=".5" stop-color="#f0cf8b"/><stop offset="1" stop-color="#fffdf6"/>
+            </linearGradient>
+            <linearGradient id="o2b" x1="26" y1="24" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#6a5c40"/><stop offset="1" stop-color="#a89d84"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#o2b)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M26 24 L96 96"/><path d="M96 96 L83 96 M96 96 L96 83"/>
+          </g>
+          <g fill="none" stroke="url(#o2g)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M26 96 L96 24"/><path d="M96 24 L83 24 M96 24 L96 37"/>
+          </g>
+        </svg>
+      </div>
+      <div class="tag"><span class="num">2</span> · Same mark, premium emblem</div>
+    </div>
+
+    <!-- 3 -->
+    <div class="opt">
+      <div class="ae"><span class="c">Art</span><span class="gold">ex</span></div>
+      <div class="tag"><span class="num">3</span> · Wordmark + mark as the "x"<br/>(see header lockup up top)</div>
+    </div>
+
+    <!-- 4 -->
+    <div class="opt">
+      <div class="ae gold drop">æ</div>
+      <div class="tag"><span class="num">4</span> · Æ ligature alt — Art Exchange</div>
+    </div>
+  </div>
+
+  <p class="note">Lead pick <span class="num">①</span> saved as <code>artex-exchange-mark.svg</code> (pure vector). Say a number — or tweak it (e.g. "make both arrows gold", "lose the down arrow", "1 in the emblem") — and I'll lock it in and wire it into the site header.</p>
+</div>
+</body>
+</html>

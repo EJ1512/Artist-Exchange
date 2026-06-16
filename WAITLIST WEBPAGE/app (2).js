@@ -2,10 +2,34 @@
 
 document.documentElement.classList.add("has-js");
 
-const SUPABASE_URL = "https://YOUR_PROJECT.supabase.co";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+// Wide screens get the full-screen panel deck. Smaller screens use a normal
+// scrolling document so no panel content is ever trapped off-screen.
+const panelModeQuery = window.matchMedia("(min-width: 901px)");
+const usePanels = panelModeQuery.matches;
+document.documentElement.classList.add(usePanels ? "panel-mode" : "scroll-mode");
+
+// Re-initialize the right layout mode if the viewport crosses the breakpoint,
+// debounced so transient window resizing never causes reload churn.
+let modeReloadTimer = 0;
+if (typeof panelModeQuery.addEventListener === "function") {
+  panelModeQuery.addEventListener("change", () => {
+    window.clearTimeout(modeReloadTimer);
+    modeReloadTimer = window.setTimeout(() => {
+      if (panelModeQuery.matches !== usePanels) window.location.reload();
+    }, 400);
+  });
+}
+
+const SUPABASE_URL = "https://epbvkvbjqjaipbnhlshr.supabase.co";
+const SUPABASE_PUBLIC_KEY = "sb_publishable_C_3JNhKS1CiOTZAhv7Vldg_St0-K3Nr";
 const WAITLIST_SOURCE = "artex_landing_page";
 const WAITLIST_INTEREST = "General ArtEx waitlist";
+
+// Mirrors the Supabase RLS insert policy so invalid input fails fast client-side.
+const EMAIL_PATTERN = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i;
+const EMAIL_MIN_LENGTH = 6;
+const EMAIL_MAX_LENGTH = 254;
+const NAME_MAX_LENGTH = 120;
 
 const ARTIST_SIGNALS = [
   {
@@ -23,6 +47,20 @@ const ARTIST_SIGNALS = [
     ]),
   },
   {
+    name: "Taylor Swift",
+    code: "TSWF",
+    subtitle: "Global demand rising",
+    priceStart: 52.36,
+    priceEnd: 55.81,
+    image: "https://i.scdn.co/image/ab6761610000e5ebe2e8e7ff002a4afda1c7147e",
+    points: createMarketPoints(57, 296, 118, 88, [
+      { at: 0.16, depth: -38, width: 0.04 },
+      { at: 0.33, depth: 46, width: 0.05 },
+      { at: 0.55, depth: -30, width: 0.045 },
+      { at: 0.78, depth: 40, width: 0.055 },
+    ]),
+  },
+  {
     name: "Kanye West",
     code: "KWST",
     subtitle: "Market energy rising",
@@ -35,6 +73,21 @@ const ARTIST_SIGNALS = [
       { at: 0.47, depth: 50, width: 0.06 },
       { at: 0.72, depth: -42, width: 0.045 },
       { at: 0.89, depth: 30, width: 0.035 },
+    ]),
+  },
+  {
+    name: "Bad Bunny",
+    code: "BBNY",
+    subtitle: "Worldwide momentum rising",
+    priceStart: 44.12,
+    priceEnd: 46.97,
+    image: "https://i.scdn.co/image/ab6761610000e5eb81f47f44084e0a09b5f0fa13",
+    points: createMarketPoints(73, 288, 124, 92, [
+      { at: 0.14, depth: 36, width: 0.04 },
+      { at: 0.31, depth: -44, width: 0.05 },
+      { at: 0.5, depth: 34, width: 0.045 },
+      { at: 0.69, depth: -40, width: 0.05 },
+      { at: 0.86, depth: 28, width: 0.04 },
     ]),
   },
   {
@@ -91,8 +144,8 @@ function createMarketPoints(seed, startY, endY, volatility, shocks) {
 const configured =
   SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("YOUR_PROJECT") &&
-  SUPABASE_ANON_KEY &&
-  !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
+  SUPABASE_PUBLIC_KEY &&
+  !SUPABASE_PUBLIC_KEY.includes("YOUR_SUPABASE");
 
 const panels = Array.from(document.querySelectorAll("[data-panel]"));
 const panelLinks = Array.from(document.querySelectorAll('a[href^="#"]'));
@@ -155,11 +208,14 @@ function movePanel(direction) {
 function getPanelIndexFromHash(hash) {
   const id = hash.replace("#", "");
   if (!id || id === "top") return 0;
-  const index = panels.findIndex((panel) => panel.id === id);
+  const target = document.getElementById(id);
+  const targetPanel = target?.matches("[data-panel]") ? target : target?.closest("[data-panel]");
+  const panelId = targetPanel?.id || id;
+  const index = panels.findIndex((panel) => panel.id === panelId);
   return index >= 0 ? index : 0;
 }
 
-if (panels.length) {
+if (usePanels && panels.length) {
   const startIndex = getPanelIndexFromHash(window.location.hash);
   activePanelIndex = -1;
   setActivePanel(startIndex);
@@ -214,25 +270,42 @@ if (panels.length) {
       setActivePanel(targetIndex);
     });
   });
+} else if (panels.length) {
+  const revealElements = Array.from(document.querySelectorAll(".reveal"));
+
+  if ("IntersectionObserver" in window && revealElements.length) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("in-view");
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.16, rootMargin: "0px 0px -40px 0px" }
+    );
+    revealElements.forEach((element) => revealObserver.observe(element));
+  } else {
+    revealElements.forEach((element) => element.classList.add("in-view"));
+  }
 }
-
-document.querySelectorAll(".tilt").forEach((card) => {
-  card.addEventListener("pointermove", (event) => {
-    const bounds = card.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    card.style.transform = `perspective(900px) rotateX(${y * -4}deg) rotateY(${x * 5}deg) translateY(-5px)`;
-  });
-
-  card.addEventListener("pointerleave", () => {
-    card.style.transform = "";
-  });
-});
 
 const previewPanel = document.querySelector(".exchange-panel");
 const graphAvatar = document.querySelector("[data-graph-avatar]");
 const graphName = document.querySelector("[data-graph-name]");
 const graphPrice = document.querySelector("[data-graph-price]");
+const graphChange = document.querySelector("[data-graph-change]");
+const graphChangeArrow = graphChange ? graphChange.querySelector("i") : null;
+const graphChangeValue = graphChange ? graphChange.querySelector("b") : null;
+
+function setGraphChange(pct) {
+  if (!graphChange) return;
+  const up = pct >= 0;
+  graphChange.classList.toggle("up", up);
+  graphChange.classList.toggle("down", !up);
+  if (graphChangeArrow) graphChangeArrow.textContent = up ? "▲" : "▼";
+  if (graphChangeValue) graphChangeValue.textContent = `${Math.abs(pct).toFixed(2)}%`;
+}
 const trendChart = document.querySelector("[data-trend-chart]");
 const trendPaths = document.querySelectorAll("[data-trend-line], [data-trend-glow], [data-trend-scan]");
 const trendDrawPaths = document.querySelectorAll("[data-trend-line], [data-trend-glow]");
@@ -277,8 +350,10 @@ function prepareTrendForDraw(points) {
 
   setTrendPath(points.slice(0, 1));
 
+  // The blurred glow path is kept invisible while the line draws frame by
+  // frame; rasterizing the blur on every frame is too costly on weak GPUs.
   trendDrawPaths.forEach((path) => {
-    path.style.opacity = path.hasAttribute("data-trend-glow") ? "0.22" : "1";
+    path.style.opacity = path.hasAttribute("data-trend-glow") ? "0" : "1";
   });
 
   if (trendScan) {
@@ -336,6 +411,7 @@ function startTrendDraw(points, priceStart, priceEnd) {
 
   if (shouldAnimatePrice) {
     graphPrice.textContent = priceStart.toFixed(2);
+    setGraphChange(0);
     graphPrice.classList.remove("is-rising");
     graphPrice.classList.remove("is-tick-up", "is-tick-down");
     graphPrice.getBoundingClientRect();
@@ -354,6 +430,7 @@ function startTrendDraw(points, priceStart, priceEnd) {
         const tickIndex = Math.min(priceTicks.length - 1, visibleCount - 1);
         const value = priceTicks[tickIndex];
         graphPrice.textContent = value.toFixed(2);
+        setGraphChange(((value - priceStart) / priceStart) * 100);
         graphPrice.classList.remove("is-tick-up", "is-tick-down");
         graphPrice.classList.add(value >= lastPriceValue ? "is-tick-up" : "is-tick-down");
         window.clearTimeout(priceTickTimer);
@@ -370,6 +447,12 @@ function startTrendDraw(points, priceStart, priceEnd) {
       }
 
       trendRevealTimer = window.setTimeout(() => {
+        trendDrawPaths.forEach((path) => {
+          if (!path.hasAttribute("data-trend-glow")) return;
+          path.style.transition = "opacity 720ms ease";
+          path.style.opacity = "0.22";
+        });
+
         if (trendScan) {
           trendScan.setAttribute("d", pointsToPath(points));
           trendScan.style.opacity = "";
@@ -430,7 +513,7 @@ async function joinWaitlist(payload) {
   if (!configured) {
     // Local preview: Supabase keys not set yet. Show the confirmation UI so the
     // page can be reviewed, but nothing is stored. Real inserts happen once
-    // SUPABASE_URL / SUPABASE_ANON_KEY are filled in.
+    // SUPABASE_URL / SUPABASE_PUBLIC_KEY are filled in.
     console.warn("Supabase not configured - running waitlist in preview mode (no data saved).");
     return { preview: true };
   }
@@ -438,8 +521,8 @@ async function joinWaitlist(payload) {
   const response = await fetch(`${SUPABASE_URL}/rest/v1/waitlist`, {
     method: "POST",
     headers: {
-      apikey: SUPABASE_ANON_KEY,
-      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      apikey: SUPABASE_PUBLIC_KEY,
+      Authorization: `Bearer ${SUPABASE_PUBLIC_KEY}`,
       "Content-Type": "application/json",
       Prefer: "return=minimal",
     },
@@ -453,50 +536,10 @@ async function joinWaitlist(payload) {
   return { preview: false };
 }
 
-// Real, privacy-safe signup count via the waitlist_count() RPC (see
-// supabase-schema.sql). Returns null when unconfigured or unavailable, so the
-// UI never shows a fabricated number.
-async function fetchWaitlistCount() {
-  if (!configured) return null;
-  try {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/waitlist_count`, {
-      method: "POST",
-      headers: {
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: "{}",
-    });
-    if (!response.ok) return null;
-    const value = await response.json();
-    const count = Number(value);
-    return Number.isFinite(count) ? count : null;
-  } catch (error) {
-    console.warn("Waitlist count unavailable:", error.message);
-    return null;
-  }
-}
-
-async function loadWaitlistProof() {
-  const proofEl = document.querySelector("[data-waitlist-proof]");
-  if (!proofEl) return;
-  const count = await fetchWaitlistCount();
-  // Only surface social proof once it is genuinely meaningful.
-  if (count !== null && count >= 50) {
-    proofEl.innerHTML = `<strong>${count.toLocaleString()}</strong> already in line`;
-    proofEl.hidden = false;
-  }
-}
-
-loadWaitlistProof();
-
 const form = document.querySelector("[data-waitlist-form]");
 const status = document.querySelector("[data-form-status]");
 const successCard = document.querySelector("[data-waitlist-success]");
 const successEmail = document.querySelector("[data-success-email]");
-const successPosition = document.querySelector("[data-success-position]");
-const successPositionValue = document.querySelector("[data-success-position-value]");
 
 function revealSuccess(email) {
   if (!successCard) return;
@@ -506,14 +549,6 @@ function revealSuccess(email) {
   // Force reflow so the entry animation always plays.
   void successCard.offsetWidth;
   successCard.classList.add("is-shown");
-
-  // Show a real queue position only when we can read a real count.
-  fetchWaitlistCount().then((count) => {
-    if (count !== null && successPosition && successPositionValue) {
-      successPositionValue.textContent = `#${count.toLocaleString()}`;
-      successPosition.hidden = false;
-    }
-  });
 }
 
 if (form) {
@@ -523,21 +558,33 @@ if (form) {
     const formData = new FormData(form);
     const button = form.querySelector('button[type="submit"]');
     const email = String(formData.get("email") || "").trim().toLowerCase();
-    const payload = {
-      email,
-      name: String(formData.get("name") || "").trim() || null,
-      interest: WAITLIST_INTEREST,
-      source: WAITLIST_SOURCE,
-    };
+    const name = String(formData.get("name") || "").trim().slice(0, NAME_MAX_LENGTH);
 
     status.className = "form-status";
     status.textContent = "";
 
-    if (!email || !email.includes("@") || !email.includes(".")) {
+    // Honeypot: hidden from humans; a filled value means an automated submit.
+    if (String(formData.get("company") || "").trim()) {
+      revealSuccess(email || "you");
+      return;
+    }
+
+    if (
+      email.length < EMAIL_MIN_LENGTH ||
+      email.length > EMAIL_MAX_LENGTH ||
+      !EMAIL_PATTERN.test(email)
+    ) {
       status.classList.add("error");
       status.textContent = "Enter a valid email address.";
       return;
     }
+
+    const payload = {
+      email,
+      name: name || null,
+      interest: WAITLIST_INTEREST,
+      source: WAITLIST_SOURCE,
+    };
 
     button.disabled = true;
     button.querySelector("span").textContent = "Joining...";
@@ -549,6 +596,7 @@ if (form) {
       console.warn(error.message);
       status.classList.add("error");
       status.textContent = "Something went wrong. Please try again.";
+    } finally {
       button.disabled = false;
       button.querySelector("span").textContent = "Join the waitlist";
     }
@@ -600,6 +648,13 @@ function startHeadlineCycle() {
   let ctaShown = false;
   headlinePhrases[current].classList.add("is-active");
 
+  // On scrolling layouts the CTA shows immediately; nobody should have to
+  // wait through the headline cycle to find the join button.
+  if (!usePanels && waitlistCtaRow) {
+    ctaShown = true;
+    waitlistCtaRow.classList.add("is-visible");
+  }
+
   function advance() {
     const leaving = current;
     current = (current + 1) % headlinePhrases.length;
@@ -626,42 +681,136 @@ function startHeadlineCycle() {
 }
 
 if (waitlistPanel) {
-  new MutationObserver(() => {
+  if (usePanels) {
+    new MutationObserver(() => {
+      if (waitlistPanel.classList.contains("is-active")) {
+        window.setTimeout(startHeadlineCycle, 1100);
+      }
+    }).observe(waitlistPanel, { attributes: true, attributeFilter: ["class"] });
+
     if (waitlistPanel.classList.contains("is-active")) {
       window.setTimeout(startHeadlineCycle, 1100);
     }
-  }).observe(waitlistPanel, { attributes: true, attributeFilter: ["class"] });
-
-  if (waitlistPanel.classList.contains("is-active")) {
-    window.setTimeout(startHeadlineCycle, 1100);
+  } else if ("IntersectionObserver" in window) {
+    const cycleObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          cycleObserver.disconnect();
+          window.setTimeout(startHeadlineCycle, 400);
+        }
+      },
+      { threshold: 0.3 }
+    );
+    cycleObserver.observe(waitlistPanel);
+  } else {
+    startHeadlineCycle();
   }
 }
 
 if (showFormBtn && waitlistFormEl) {
   showFormBtn.addEventListener("click", () => {
     waitlistFormEl.classList.add("is-revealed");
+    if (!usePanels) {
+      waitlistFormEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
     window.setTimeout(() => {
       waitlistFormEl.querySelector('input[name="email"]')?.focus({ preventScroll: true });
     }, 700);
   });
 }
 
-const formingPriceEl = document.querySelector("[data-forming-price]");
-if (formingPriceEl) {
-  const priceBase = 42.18;
-  let formingTarget = priceBase;
-  let formingCurrent = priceBase;
+// ── Market radar: continuous 2D morph of the data polygon ─
+const radarPolygon = document.querySelector("[data-radar-polygon]");
+if (radarPolygon) {
+  const RADAR_CX = 230;
+  const RADAR_CY = 165;
+  const RADAR_R = 120;
+  const RADAR_ANGLES = [90, 30, -30, -90, -150, 150].map((deg) => (deg * Math.PI) / 180);
 
-  window.setInterval(() => {
-    formingTarget = priceBase + (Math.random() * 4.2 - 0.8);
-  }, 3000);
+  const radarFrame = (now) => {
+    const t = now / 1000;
+    const points = RADAR_ANGLES.map((angle, index) => {
+      const sway =
+        0.55 +
+        0.17 * Math.sin(t * 0.9 + index * 1.7) +
+        0.12 * Math.sin(t * 1.6 + index * 2.9) +
+        0.07 * Math.sin(t * 2.7 + index * 0.8);
+      const radius = RADAR_R * Math.min(0.94, Math.max(0.26, sway));
+      const x = RADAR_CX + radius * Math.cos(angle);
+      const y = RADAR_CY - radius * Math.sin(angle);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(" ");
+    radarPolygon.setAttribute("points", points);
+    window.requestAnimationFrame(radarFrame);
+  };
 
-  (function tickForming() {
-    const diff = formingTarget - formingCurrent;
-    if (Math.abs(diff) > 0.005) {
-      formingCurrent += diff * 0.055;
-      formingPriceEl.textContent = formingCurrent.toFixed(2);
+  window.requestAnimationFrame(radarFrame);
+}
+
+// ── Focus fade for flowing card feeds ─────────────────────
+// Cards fade by distance from the feed's vertical center with a fully
+// bright zone in the middle, so the card riding the flow line stays in
+// focus while neighbours dim toward the edges. No transforms, no warping.
+const cardFeeds = Array.from(document.querySelectorAll(".signal-feed"));
+if (cardFeeds.length) {
+  const feedUpdates = cardFeeds.map((feed) => {
+    const cards = Array.from(feed.querySelectorAll(".feed-list > li"));
+    return () => {
+      const bounds = feed.getBoundingClientRect();
+      if (!bounds.height) return;
+      const middle = bounds.top + bounds.height / 2;
+      const half = bounds.height / 2;
+
+      cards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        const offset = (rect.top + rect.height / 2 - middle) / half;
+        const distance = Math.min(1, Math.abs(offset));
+        const opacity = distance < 0.18 ? 1 : Math.max(0.05, 1.18 - distance * 1.24);
+        card.style.opacity = opacity.toFixed(3);
+      });
+    };
+  });
+
+  const applyCylinder = () => feedUpdates.forEach((update) => update());
+
+  // Shape the drums at least once even when nothing animates
+  // (prefers-reduced-motion), then keep them shaped across layout changes.
+  window.requestAnimationFrame(applyCylinder);
+  window.addEventListener("load", applyCylinder);
+  window.addEventListener("resize", applyCylinder);
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!reduceMotion) {
+    if ("IntersectionObserver" in window) {
+      const visibleFeeds = new Set();
+      let cylinderFrame = 0;
+
+      const cylinderLoop = () => {
+        applyCylinder();
+        cylinderFrame = visibleFeeds.size ? window.requestAnimationFrame(cylinderLoop) : 0;
+      };
+
+      const feedObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) visibleFeeds.add(entry.target);
+            else visibleFeeds.delete(entry.target);
+          });
+          if (visibleFeeds.size && !cylinderFrame) {
+            cylinderFrame = window.requestAnimationFrame(cylinderLoop);
+          }
+        },
+        { threshold: 0.05 }
+      );
+
+      cardFeeds.forEach((feed) => feedObserver.observe(feed));
+    } else {
+      const cylinderLoop = () => {
+        applyCylinder();
+        window.requestAnimationFrame(cylinderLoop);
+      };
+      window.requestAnimationFrame(cylinderLoop);
     }
-    window.requestAnimationFrame(tickForming);
-  }());
+  }
 }

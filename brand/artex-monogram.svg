@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="ArtEx monogram">
+  <defs>
+    <linearGradient id="m-gold" x1="0" y1="24" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fdf2d2"/>
+      <stop offset="0.45" stop-color="#f0cf8b"/>
+      <stop offset="1" stop-color="#c8922f"/>
+    </linearGradient>
+    <filter id="m-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.2"/>
+    </filter>
+  </defs>
+
+  <!-- soft glow underlay -->
+  <g fill="none" stroke="url(#m-gold)" stroke-width="17" stroke-linecap="butt" stroke-linejoin="miter" opacity="0.35" filter="url(#m-glow)">
+    <path d="M24 97 L60 23 L96 97"/>
+  </g>
+
+  <!-- bold A = Art, and the climb -->
+  <g fill="none" stroke="url(#m-gold)" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="6">
+    <path d="M24 97 L60 23 L96 97" stroke-width="17"/>
+    <path d="M41.5 69 L78.5 69" stroke-width="14.5"/>
+  </g>
+  <!-- apex spark -->
+  <circle cx="60" cy="23" r="3" fill="#fffdf6"/>
+</svg>
